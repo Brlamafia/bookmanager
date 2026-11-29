@@ -1,21 +1,15 @@
 # BookManager
 
-Panel administrativo para gestionar el inventario de títulos y la red de tiendas de una librería. El proyecto utiliza PHP 8, Bootstrap 5 y una arquitectura preparada para integrar MySQL mediante PDO.
-
-## Estado actual
-
-La primera versión contiene el diseño completo del dashboard, navegación responsive, vistas de Tiendas y Títulos, formularios y validaciones de interfaz. La persistencia MySQL y los modelos PDO se desarrollarán en la siguiente fase.
+Panel administrativo para gestionar el inventario de títulos y la red de tiendas de una librería. Utiliza PHP 8.1 o superior con PDO MySQL y Bootstrap 5.
 
 ## Ejecutar localmente
 
-1. Copia el proyecto dentro de `C:\laragon\www\bookmanager`.
-2. Inicia Apache desde Laragon.
-3. Visita `http://localhost/bookmanager`.
-
-También puede ejecutarse con el servidor incluido de PHP:
+1. En MySQL 8.0.16 o superior, crea una base llamada `dblibreria`, selecciónala e importa `database/schema.sql` seguido de `database/seed.sql`.
+2. Habilita `pdo_mysql` en PHP y copia `.env.example` a `.env`. Conserva `APP_ENV=local` y configura `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD` para tu instancia.
+3. Ejecuta el servidor de PHP desde la raíz del repositorio y abre `http://127.0.0.1:8000/`. El router local aplica las restricciones de acceso del proyecto.
 
 ```bash
-php -S localhost:8000
+php -S 127.0.0.1:8000 router.php
 ```
 
 ## Estructura
@@ -23,11 +17,11 @@ php -S localhost:8000
 ```text
 bookmanager/
 ├── assets/          Estilos y comportamiento de la interfaz
-├── config/          Configuración general y ejemplo de conexión
-├── data/            Información temporal para la maqueta navegable
+├── config/          Configuración general y conexión PDO
+├── database/        Esquema y datos iniciales
 ├── docs/            Plan de trabajo y criterios de integración
 ├── includes/        Layout, navegación y utilidades compartidas
-├── models/          Espacio reservado para los modelos PDO
+├── models/          Modelos PDO
 ├── views/
 │   ├── tiendas/     Pantallas del CRUD de tiendas
 │   └── titulos/     Pantallas del CRUD de títulos
@@ -41,7 +35,9 @@ bookmanager/
 
 La distribución detallada se encuentra en [docs/DIVISION_TRABAJO.md](docs/DIVISION_TRABAJO.md).
 
-## Seguridad
+## Configuración de producción
 
-Las credenciales reales no deben subirse al repositorio. El archivo `.env.example` documenta las variables necesarias y `.env` está excluido por Git.
+En InfinityFree, crea la base de datos desde el panel e importa ambos archivos SQL en la base seleccionada en phpMyAdmin. Sube `index.php`, `.htaccess` y las carpetas `assets/`, `config/`, `includes/`, `models/` y `views/` a `htdocs` o a un subdirectorio.
+
+El panel requiere HTTPS y una cuenta administrativa por HTTP Basic. Usa variables de entorno o copia `config/Database.example.php` a `config/local.php`. Activa HTTPS para el dominio. Configura `APP_ENV=production`, los datos de conexión asignados por el proveedor y `BOOKMANAGER_ADMIN_USER`. Las variables del proceso tienen prioridad sobre `config/local.php` y `.env`. Genera `BOOKMANAGER_ADMIN_PASSWORD_HASH` con `password_hash($password, PASSWORD_DEFAULT)` usando una contraseña larga y aleatoria. Git excluye `.env` y `config/local.php`.
 

@@ -1,0 +1,6 @@
+DirectoryIndex index.php
+Options -Indexes
+
+RewriteEngine On
+RewriteRule "(^|/)\.|^(config|data|database|docs|includes|models)(/|$)|(^|/)(error_log|router\.php)$|\.(ini|log|md|sql)$" - [F,NC]
+RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../config/app.php';
-require_once __DIR__ . '/functions.php';
-
 $pageTitle = $pageTitle ?? 'Panel';
 $activePage = $activePage ?? 'inicio';
 ?>
@@ -15,11 +12,12 @@ $activePage = $activePage ?? 'inicio';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Panel administrativo BookManager">
     <title><?= escape($pageTitle) ?> | <?= APP_NAME ?></title>
+    <link rel="icon" href="data:,">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
     <link href="<?= escape($baseUrl) ?>/assets/css/app.css" rel="stylesheet">
 </head>
 <body>
@@ -49,4 +47,8 @@ $activePage = $activePage ?? 'inicio';
             </div>
         </header>
         <main class="content-area">
+            <?php if (!empty($showFlash) && $method === 'GET' && isset($_SESSION['flash'][$activePage])): ?>
+                <div class="alert alert-success" role="status"><i class="bi bi-check-circle me-2"></i><?= escape($_SESSION['flash'][$activePage]) ?></div>
+                <?php unset($_SESSION['flash'][$activePage]); ?>
+            <?php endif; ?>
 
