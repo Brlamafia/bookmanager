@@ -15,11 +15,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     backdrop?.addEventListener('click', closeSidebar);
 
-    document.querySelectorAll('[data-confirm]').forEach((button) => {
-        button.addEventListener('click', (event) => {
-            if (!window.confirm(button.dataset.confirm)) {
-                event.preventDefault();
-            }
+    const normalizeSearch = (value) => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim();
+    document.querySelectorAll('[data-table-search]').forEach((input) => {
+        const table = document.getElementById(input.dataset.tableSearch);
+        const rows = Array.from(table.querySelectorAll('[data-search-row]'), (row) => ({
+            row,
+            text: normalizeSearch(Array.from(row.cells, (cell) => cell.textContent).join(' ')),
+        }));
+        const empty = table.querySelector('[data-search-empty]');
+        input.addEventListener('input', () => {
+            const term = normalizeSearch(input.value);
+            let visible = 0;
+            rows.forEach(({ row, text }) => {
+                row.hidden = !text.includes(term);
+                visible += Number(!row.hidden);
+            });
+            empty.hidden = visible > 0;
         });
     });
 

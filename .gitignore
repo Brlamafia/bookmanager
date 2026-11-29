@@ -1,4 +1,9 @@
 .env
+.env.*
+!.env.example
+/config/local.php
+/config/local.php.*
+/config/local.*.php
 .idea/
 .vscode/
 vendor/

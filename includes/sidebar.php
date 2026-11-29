@@ -16,17 +16,17 @@
             <i class="bi bi-journal-bookmark"></i><span>Títulos</span>
         </a>
         <p class="nav-label">Sistema</p>
-        <a class="nav-link" href="#">
+        <span class="nav-link" aria-disabled="true">
             <i class="bi bi-people"></i><span>Editoriales</span><span class="nav-badge">Próximo</span>
-        </a>
-        <a class="nav-link" href="#">
+        </span>
+        <span class="nav-link" aria-disabled="true">
             <i class="bi bi-gear"></i><span>Configuración</span>
-        </a>
+        </span>
     </nav>
     <div class="sidebar-card">
         <i class="bi bi-cloud-check"></i>
         <strong>Proyecto en desarrollo</strong>
-        <span>Interfaz lista para integrar con MySQL.</span>
+        <span>Catálogo y tiendas con datos guardados en MySQL.</span>
     </div>
 </aside>
 <div class="sidebar-backdrop" data-sidebar-backdrop></div>
