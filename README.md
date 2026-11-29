@@ -39,5 +39,7 @@ La distribución detallada se encuentra en [docs/DIVISION_TRABAJO.md](docs/DIVIS
 
 En InfinityFree, crea la base de datos desde el panel e importa ambos archivos SQL en la base seleccionada en phpMyAdmin. Sube `index.php`, `.htaccess` y las carpetas `assets/`, `config/`, `includes/`, `models/` y `views/` a `htdocs` o a un subdirectorio.
 
-El panel requiere HTTPS y una cuenta administrativa por HTTP Basic. Usa variables de entorno o copia `config/Database.example.php` a `config/local.php`. Activa HTTPS para el dominio. Configura `APP_ENV=production`, los datos de conexión asignados por el proveedor y `BOOKMANAGER_ADMIN_USER`. Las variables del proceso tienen prioridad sobre `config/local.php` y `.env`. Genera `BOOKMANAGER_ADMIN_PASSWORD_HASH` con `password_hash($password, PASSWORD_DEFAULT)` usando una contraseña larga y aleatoria. Git excluye `.env` y `config/local.php`.
+El panel requiere HTTPS y queda público por defecto para que la URL entregada pueda ser evaluada sin credenciales. Usa variables de entorno o copia `config/Database.example.php` a `config/local.php`. Configura `APP_ENV=production` y los datos de conexión asignados por el proveedor. Las variables del proceso tienen prioridad sobre `config/local.php` y `.env`. Git excluye `.env` y `config/local.php`.
+
+Si necesitas proteger una instalación privada, activa `BOOKMANAGER_REQUIRE_AUTH=1`, configura `BOOKMANAGER_ADMIN_USER` y genera `BOOKMANAGER_ADMIN_PASSWORD_HASH` con `password_hash($password, PASSWORD_DEFAULT)` usando una contraseña larga y aleatoria. No actives esta opción en el enlace público de entrega salvo que el profesor solicite autenticación.
 

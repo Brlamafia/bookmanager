@@ -19,6 +19,7 @@ function appSettings(): array
         'DB_NAME' => 'dblibreria',
         'DB_USER' => null,
         'DB_PASSWORD' => null,
+        'BOOKMANAGER_REQUIRE_AUTH' => '0',
         'BOOKMANAGER_ADMIN_USER' => null,
         'BOOKMANAGER_ADMIN_PASSWORD_HASH' => null,
     ];
@@ -35,6 +36,11 @@ function appSettings(): array
         $value = getenv($key);
         $settings[$key] = $value !== false ? $value : ($local[$key] ?? $env[$key] ?? $default);
     }
+    $requireAuth = filter_var($settings['BOOKMANAGER_REQUIRE_AUTH'], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+    if ($requireAuth === null) {
+        throw new RuntimeException('BOOKMANAGER_REQUIRE_AUTH debe ser un valor booleano.');
+    }
+    $settings['BOOKMANAGER_REQUIRE_AUTH'] = $requireAuth;
     return $settings;
 }
 

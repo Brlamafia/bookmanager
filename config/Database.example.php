@@ -10,6 +10,7 @@ return [
     'DB_NAME' => null,
     'DB_USER' => null,
     'DB_PASSWORD' => null,
+    'BOOKMANAGER_REQUIRE_AUTH' => false,
     'BOOKMANAGER_ADMIN_USER' => null,
     'BOOKMANAGER_ADMIN_PASSWORD_HASH' => null,
 ];

@@ -44,6 +44,9 @@ if (!$development) {
     if (!$https) {
         requestError(403, 'El panel requiere una conexión HTTPS.');
     }
+}
+
+if (!$development && $settings['BOOKMANAGER_REQUIRE_AUTH']) {
     $user = $settings['BOOKMANAGER_ADMIN_USER'];
     $hash = $settings['BOOKMANAGER_ADMIN_PASSWORD_HASH'];
     if (!is_string($user) || $user === '' || !is_string($hash) || password_get_info($hash)['algo'] === null) {
